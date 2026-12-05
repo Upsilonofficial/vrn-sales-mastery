@@ -1,0 +1,41 @@
+{
+  "program": "VRN Sales Mastery - Foundation",
+  "note": "Clip start/end in seconds, from machine captions (+/-60s). Verify cut points before go-live.",
+  "videos": {
+    "V1": "qZ9NpkovQzQ", "V2": "iCnAq6itTCw", "V3P1": "TNPJcPoms1c", "V3P2": "x-sPs4qu4zo",
+    "V4": "Yr6h4NQBFuI", "V5": "iIuWkC_Y4gE", "V6": "Cj6ooAKomlQ"
+  },
+  "sessions": [
+    {"no": 1, "key": "josh", "title_en": "The Warrior Mindset", "clips": [
+      {"v": "V3P1", "start": 2907, "end": 3393, "title_en": "How the founders won the first counters"},
+      {"v": "V3P1", "start": 2666, "end": 2787, "title_en": "The 1 am order"}]},
+    {"no": 2, "key": "product", "title_en": "Know Your Products", "clips": [
+      {"v": "V5", "start": 183, "end": 609, "title_en": "Evair 5 ml and the leak-proof cap"},
+      {"v": "V5", "start": 730, "end": 1460, "title_en": "Evair 10 ml"},
+      {"v": "V5", "start": 1643, "end": 2008, "title_en": "Evair 30 ml spray and safe use"},
+      {"v": "V5", "start": 2008, "end": 2615, "title_en": "Room freshener 200 ml"},
+      {"v": "V5", "start": 2615, "end": 2797, "title_en": "Gel pocket"},
+      {"v": "V5", "start": 2797, "end": 3582, "title_en": "Upsilon EDP and gift sets"},
+      {"v": "V2", "start": 3936, "end": 4178, "title_en": "How to use, and customer mistakes"}]},
+    {"no": 3, "key": "relationship", "title_en": "Relationship Before Order", "clips": [
+      {"v": "V1", "start": 3524, "end": 3829, "title_en": "80% relationship, 20% sales"},
+      {"v": "V3P1", "start": 4122, "end": 4860, "title_en": "Your relationship list, and persistence stories"}]},
+    {"no": 4, "key": "pitch", "title_en": "Pitch, Demo and Display", "clips": [
+      {"v": "V2", "start": 1150, "end": 1271, "title_en": "Buying signals"},
+      {"v": "V6", "start": 1340, "end": 1704, "title_en": "Live demo to a walk-in customer"},
+      {"v": "V5", "start": 3582, "end": 3894, "title_en": "The counter display"}]},
+    {"no": 5, "key": "objections1", "title_en": "Handling Objections - Part 1", "clips": [
+      {"v": "V2", "start": 3268, "end": 3450, "title_en": "What 'too expensive' really means"},
+      {"v": "V6", "start": 367, "end": 1217, "title_en": "Medical store objections", "review": "Check for unverified claims (Nissan, Dubai, alcohol %) and cut"}]},
+    {"no": 6, "key": "objections2", "title_en": "Handling Objections - Part 2", "clips": [
+      {"v": "V6", "start": 1947, "end": 2008, "title_en": "Proof on your own wrist"},
+      {"v": "V6", "start": 2249, "end": 2430, "title_en": "Margin vs risk, flat margin vs scheme"},
+      {"v": "V6", "start": 2794, "end": 2956, "title_en": "'You will vanish' - the customer-care number"}]},
+    {"no": 7, "key": "discipline", "title_en": "Honest Selling and Daily Discipline", "clips": [
+      {"v": "V3P1", "start": 1573, "end": 1635, "title_en": "No dumping; exchange, not take-back"},
+      {"v": "V3P1", "start": 2001, "end": 2062, "title_en": "Keep the customer hungry"},
+      {"v": "V3P2", "start": 1036, "end": 1338, "title_en": "Grooming and taking a promise"},
+      {"v": "V3P2", "start": 1640, "end": 1943, "title_en": "Timing and the profit-promise pitch"},
+      {"v": "V1", "start": 4612, "end": 4733, "title_en": "Handling complaints"}]}
+  ]
+}
