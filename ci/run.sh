@@ -99,6 +99,19 @@ do_backup() {
   rm vrn.dump; echo "encrypted backup ready (uploaded as workflow artifact)"
 }
 
+do_site() {
+  # publishes the web app (Admin / Manager / Salesman portals) + the latest APK to the gh-pages branch (GitHub Pages)
+  set -e
+  rm -rf /tmp/site && cp -r web/dist /tmp/site
+  cp /tmp/out/*-debug.apk /tmp/site/vrn-sales-mastery.apk
+  touch /tmp/site/.nojekyll
+  cd /tmp/site && git init -q && git checkout -q -b gh-pages && git add -A && git commit -qm "Site build ${GITHUB_SHA::7}"
+  git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+  local O="${GITHUB_REPOSITORY_OWNER,,}" R="${GITHUB_REPOSITORY#*/}"
+  echo "web app: https://${O}.github.io/${R}/"
+  echo "apk:     https://${O}.github.io/${R}/vrn-sales-mastery.apk"
+}
+
 # ---------- decide what to run ----------
 ALL=0
 if [ -d bootstrap ] && ls bootstrap/source.b64.* >/dev/null 2>&1; then
@@ -113,5 +126,5 @@ has() { [ $ALL = 1 ] || echo "$CHANGED" | grep -qE "$1"; }
 
 if has '^supabase/|^ci/|^\.github/'; then run database-tests do_tests; fi
 if has '^supabase/migrations/' && [ $FAIL = 0 ]; then run db-migrate do_migrate; fi
-if has '^web/|^ci/|^\.github/'; then run android-apk do_apk; fi
+if has '^web/|^ci/|^\.github/'; then run android-apk do_apk && run website do_site; fi
 exit $FAIL
