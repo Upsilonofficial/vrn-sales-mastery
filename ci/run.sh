@@ -8,11 +8,15 @@ git config --global user.name vrn-bot; git config --global user.email vrn-bot@us
 sec() { printenv "$1" || true; }   # secrets are passed one by one as env vars by vrn-ci.yml
 L=/tmp/ci; mkdir -p $L; FAIL=0
 report() { [ -n "${GH_TOKEN:-}" ] || return 0; GITHUB_TOKEN="$GH_TOKEN" bash ci/report.sh "$1" "$2" "$3" || true; }
+# annotations are visible on the public run page without signing in
+annotate() { python3 -c 'import sys;t=open(sys.argv[3]).read()[-2500:];t=t.replace("%","%25").replace("\r","%0D").replace("\n","%0A");print("::%s title=%s::%s"%(sys.argv[1],sys.argv[2],t))' "$1" "$2" "$3"; }
 run() { # run <name> <function>
   echo "::group::$1"; ( "$2" ) > "$L/$1.txt" 2>&1; local st=$?; cat "$L/$1.txt"; echo "::endgroup::"
-  if [ $st = 0 ]; then report "$1" success "$L/$1.txt"; else report "$1" failure "$L/$1.txt"; FAIL=1; fi
+  if [ $st = 0 ]; then annotate notice "$1 ok" "$L/$1.txt"; report "$1" success "$L/$1.txt"
+  else annotate error "$1 failed" "$L/$1.txt"; report "$1" failure "$L/$1.txt"; FAIL=1; fi
   return $st
 }
+echo "::notice title=run.sh started::event=${EVENT:-?} sha=${GITHUB_SHA:-?}"
 
 gen_sql() {
   { echo "-- VRN Sales Mastery: all migrations in order. Paste into Supabase SQL Editor once and press Run."
