@@ -5,7 +5,7 @@
 set -uo pipefail
 cd "$GITHUB_WORKSPACE"
 git config --global user.name vrn-bot; git config --global user.email vrn-bot@users.noreply.github.com
-sec() { python3 -c 'import json,os,sys; print((json.loads(os.environ.get("SECRETS") or "{}").get(sys.argv[1]) or ""))' "$1"; }
+sec() { printenv "$1" || true; }   # secrets are passed one by one as env vars by vrn-ci.yml
 L=/tmp/ci; mkdir -p $L; FAIL=0
 report() { [ -n "${GH_TOKEN:-}" ] || return 0; GITHUB_TOKEN="$GH_TOKEN" bash ci/report.sh "$1" "$2" "$3" || true; }
 run() { # run <name> <function>
@@ -53,7 +53,8 @@ do_migrate() {
 do_apk() {
   set -e
   export VITE_SUPABASE_URL=https://ornwxdveaevijpiuuaff.supabase.co
-  local K; K=$(sec VITE_SUPABASE_ANON_KEY); if [ -n "$K" ]; then export VITE_SUPABASE_ANON_KEY="$K"; fi
+  # an empty env var would override web/.env.production in Vite, so drop it when the secret is not set
+  if [ -z "${VITE_SUPABASE_ANON_KEY:-}" ]; then unset VITE_SUPABASE_ANON_KEY; fi
   cd web
   npm install --no-audit --no-fund 2>&1 | tail -3
   npx tsc -b
