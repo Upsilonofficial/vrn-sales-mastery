@@ -1,6 +1,11 @@
-__pycache__/
 node_modules/
-.env
-.env.*
-*.keystore
+web/dist/
+web/.env
+!web/.env.production
+web/.env.local
+web/android/
 *.jks
+*.keystore
+*.dump
+*.dump.gpg
+backup-out/
