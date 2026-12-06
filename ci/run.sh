@@ -17,6 +17,10 @@ run() { # run <name> <function>
   return $st
 }
 echo "::notice title=run.sh started::event=${EVENT:-?} sha=${GITHUB_SHA:-?}"
+# use the tools preinstalled on GitHub's ubuntu runner (no setup-* actions needed)
+if [ -n "${JAVA_HOME_21_X64:-}" ]; then export JAVA_HOME="$JAVA_HOME_21_X64"; export PATH="$JAVA_HOME/bin:$PATH"; fi
+export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"; export ANDROID_SDK_ROOT="$ANDROID_HOME"
+echo "::notice title=tools::node $(node -v 2>&1) | $(java -version 2>&1 | head -1) | android sdk $( [ -d "$ANDROID_HOME" ] && echo found || echo MISSING )"
 
 gen_sql() {
   { echo "-- VRN Sales Mastery: all migrations in order. Paste into Supabase SQL Editor once and press Run."
